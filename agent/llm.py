@@ -7,7 +7,7 @@ from groq import Groq
 load_dotenv()
 
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-MODEL = os.getenv("GROQ MODEL")
+MODEL = os.getenv("GROQ_MODEL")
 
 SYSTEM_PROMPT = (
     "You are a careful research assistant. Reply only in valid JSON."
