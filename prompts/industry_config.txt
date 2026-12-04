@@ -1,0 +1,43 @@
+You are helping Human Archive, a company that films skilled workers doing real
+hands-on jobs (from the worker's point of view) to train AI and robots.
+They need businesses where people use their hands and tools on real tasks.
+Desk work and simple picking or packing are NOT useful.
+
+Industry: {industry}
+
+Return JSON with exactly these keys:
+{
+  "sub_types": [
+    {
+      "name": "<specific kind of business>",
+      "search_queries": ["<what someone would type into Google Maps>"],
+      "tasks_to_film": ["<concrete physical task>"],
+      "typical_hands_on_workers_per_site": <integer>
+    }
+  ],
+  "decision_maker_titles": ["<job title>"],
+  "good_signals": ["<sign a business is a strong fit>"],
+  "bad_signals": ["<sign a business will be slow or a poor fit>"]
+}
+
+Rules:
+- 5 to 8 sub_types, only skilled hands-on work.
+- 2 to 3 search_queries per sub_type. Do NOT include a city name.
+- 2 to 3 tasks_to_film per sub_type, each a specific physical task.
+- typical_hands_on_workers_per_site: a realistic number for a site in India.
+- decision_maker_titles: 4 to 6 titles of people who could approve a
+  1-2 day filming visit quickly (owner-level first).
+  - Businesses must be common in India. Use search terms Indians actually type
+  into Google Maps (e.g. "mobile repair shop", "AC repair service", "bike service centre").
+- Prefer sub-types with many hands-on workers and businesses that have
+  multiple branches.
+- good_signals and bad_signals must be things visible on Google Maps or a
+  company website (e.g. number of branches, review count, "authorised service
+  centre", team photos). Not things that need a conversation.
+  - The work must happen at the business's own site (workshop, lab, centre),
+  not at customers' homes, so a team can film many workers in one visit.
+- Favour independent or owner-run businesses and chains, where one person
+  can approve a visit quickly. Treat brand-authorised or franchise service
+  centres, and large corporates, as bad_signals, since they may need
+  head-office or brand approval.
+  - Never use "near me" in search_queries. Write plain search terms only.

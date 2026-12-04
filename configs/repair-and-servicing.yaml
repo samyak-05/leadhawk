@@ -1,0 +1,81 @@
+sub_types:
+- name: Mobile Phone Repair Shop
+  search_queries:
+  - mobile phone repair shop
+  - phone repair centre
+  - smartphone repair shop
+  tasks_to_film:
+  - screen replacement
+  - battery swap
+  - water damage drying
+  typical_hands_on_workers_per_site: 3
+- name: Bicycle Repair Workshop
+  search_queries:
+  - bicycle repair shop
+  - cycle repair shop
+  - cycle store and service
+  tasks_to_film:
+  - wheel truing
+  - gear adjustment
+  - brake pad replacement
+  typical_hands_on_workers_per_site: 2
+- name: Washing Machine Repair Service
+  search_queries:
+  - washing machine repair
+  - refrigerator repair service
+  - home appliance repair centre
+  tasks_to_film:
+  - drum bearing replacement
+  - pump cleaning
+  - electrical wiring repair
+  typical_hands_on_workers_per_site: 2
+- name: Motorcycle Service Centre
+  search_queries:
+  - motorcycle service centre
+  - bike repair shop
+  - motorbike maintenance
+  tasks_to_film:
+  - engine oil change
+  - chain tension adjustment
+  - spark plug replacement
+  typical_hands_on_workers_per_site: 4
+- name: Air Conditioner Repair Workshop
+  search_queries:
+  - air conditioner repair workshop
+  - AC service centre
+  - split AC repair shop
+  tasks_to_film:
+  - compressor replacement
+  - refrigerant recharge
+  - filter cleaning
+  typical_hands_on_workers_per_site: 3
+- name: Computer Repair Service
+  search_queries:
+  - computer repair shop
+  - laptop service centre
+  - desktop repair workshop
+  tasks_to_film:
+  - hard drive replacement
+  - screen soldering
+  - keyboard cleaning
+  typical_hands_on_workers_per_site: 2
+decision_maker_titles:
+- Owner
+- Proprietor
+- Managing Director
+- Shop Manager
+- Chief Technician
+- Founder
+good_signals:
+- multiple locations listed on Google Maps
+- high number of customer reviews
+- photos showing workshop interior
+- team photos displayed on website
+- listed under repair/service categories
+- average rating 4 stars or above
+bad_signals:
+- brand franchise or authorized service centre
+- no workshop photos on profile
+- single location only
+- appointment only for on‑site service
+industry: Repair and Servicing
