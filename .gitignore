@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 
 # Secrets (never push these)
-.env.example
+.env
 *credentials*.json
 token.json
 
@@ -12,6 +12,7 @@ token.json
 data/
 *.sqlite
 *.db
+Difficulties.md
 
 # Editor / OS
 .vscode/
