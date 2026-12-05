@@ -1,0 +1,35 @@
+You are reading the website of a business that may host a filming visit.
+
+Business name: {name}
+Google Maps category: {category}
+
+Website text (may be partial):
+"""
+{text}
+"""
+
+Using ONLY the website text above, return JSON:
+{
+  "owner_names": [
+    {"name": "<full name>", "title": "<job title or null>",
+     "quote": "<exact words copied from the text that mention this person>"}
+  ],
+  "branch_count": <number of branches/locations explicitly stated, or null>,
+  "technician_count": <number of technicians/engineers/staff explicitly stated, or null>,
+  "is_brand_dealer": <true if this is an authorised, franchise or exclusive dealer/service centre of a brand, else false>,
+  "is_doorstep_only": <true if they only repair at customers' homes and have no workshop, else false>,
+  "services": ["<up to 5 hands-on services they offer>"]
+}
+
+Rules:
+- Only include a person if their name appears in the text. Copy the quote exactly.
+- Only people who own or run the business (founder, owner, director, proprietor,
+  manager). Not customers, reviewers or testimonial writers.
+- If something is not stated, use null or an empty list. Never guess.
+- A shop that repairs many brands is NOT a brand dealer. is_brand_dealer is
+  true only if the text says it is an official authorised, franchise or
+  exclusive dealer/service centre of ONE specific brand.
+  - Also use the business name: a name like "<Brand> Service Center",
+  "<Brand> Authorised Dealer" or "<Brand> Showroom" means is_brand_dealer is true.
+  If the website is the brand's own corporate site rather than the local
+  business's site, that also means is_brand_dealer is true.
