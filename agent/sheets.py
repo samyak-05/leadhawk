@@ -1,8 +1,8 @@
 import os
 import csv
-
 import gspread
 from dotenv import load_dotenv
+import agent.utils as utils
 
 load_dotenv()
 CREDS_PATH = os.getenv("GOOGLE_CREDS_PATH", "credentials.json")
@@ -45,18 +45,22 @@ def lead_to_row(lead):
         lead.get("first_channel", ""),
         message,
         lead.get("priority", ""),
-        "No",        
-        "No",          
+        "No",
+        "No",
         lead.get("contact_email") or "",
         lead.get("phone") or "",
     ]
 
-def save_csv(rows, path = "data/final_leads.csv"):
-    with open(path, "w",newline="", encoding="utf-8-sig" ) as f:
+
+def save_csv(rows, path=None):
+    path = path or utils.DATA_DIR / "final_leads.csv"
+    utils.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
         writer.writerow(HEADERS)
         writer.writerows(rows)
-    print(f"Saved at, {path}")
+    print(f"Saved {path}")
+
 
 def write_sheet(leads):
     rows = [lead_to_row(l) for l in leads]
