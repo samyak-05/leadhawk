@@ -7,7 +7,7 @@ from agent.utils import save_json, load_json
 
 load_dotenv()
 SERPER_KEY = os.getenv("SERPER_API_KEY")
-MAX_BUSINESSES = 150
+MAX_BUSINESSES = 80
 
 SHARED_DOMAINS = {"facebook.com", "instagram.com", "wa.me", "wa.link", "linktr.ee",
                   "justdial.com", "sites.google.com", "business.site",
