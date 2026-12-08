@@ -7,7 +7,7 @@ sub_types:
   tasks_to_film:
   - screen replacement
   - battery swap
-  - water damage drying
+  - micro-soldering a charging port
   typical_hands_on_workers_per_site: 3
 - name: Bicycle Repair Workshop
   search_queries:
@@ -56,8 +56,8 @@ sub_types:
   - desktop repair workshop
   tasks_to_film:
   - hard drive replacement
-  - screen soldering
-  - keyboard cleaning
+  - motherboard chip-level repair
+  - replacing laptop hinge and keyboard
   typical_hands_on_workers_per_site: 2
 decision_maker_titles:
 - Owner
