@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from agent.llm import ask_llm
-from agent.utils import save_json
+from agent.utils import save_json, load_json
 
 PROMPT_PATH = Path("prompts/writer.txt")
 MESSAGE_KEYS = ["subject", "email", "dm", "followup_1", "followup_2"]
@@ -23,14 +23,19 @@ def build_prompt(template, lead):
     return template
 
 def writer(state):
-    template = PROMPT_PATH.read_text(encoding = "utf-8")
+    template = PROMPT_PATH.read_text(encoding="utf-8")
     leads = state["ranked_leads"]
 
-    for i, lead in enumerate(leads, 1):
-        if lead.get("email"):
-            continue
-        print(f"[{i}/{len(leads)}] writing for {lead['name']}")
+    cached = {(l.get("maps_cid") or l["name"]): l for l in (load_json("final_leads") or [])}
 
+    for i, lead in enumerate(leads, 1):
+        old = cached.get(lead.get("maps_cid") or lead["name"])
+        if old and old.get("email"):
+            for key in MESSAGE_KEYS:
+                lead[key] = old.get(key, "")
+            continue
+
+        print(f"[{i}/{len(leads)}] writing for {lead['name']}")
         messages = ask_llm(build_prompt(template, lead)) or {}
         for key in MESSAGE_KEYS:
             lead[key] = messages.get(key) or ""
