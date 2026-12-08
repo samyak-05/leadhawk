@@ -22,14 +22,19 @@ TEST_LINKEDIN_URL = os.getenv("TEST_LINKEDIN_URL")
 
 def send_email(to, subject, body):
     msg = EmailMessage()
-    msg["from"] = GMAIL
-    msg["to"] = to
-    msg["subject"] = subject
+    msg["From"] = GMAIL
+    msg["To"] = to
+    msg["Subject"] = subject
     msg.set_content(body)
 
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-        server.login(GMAIL, GMAIL_PASSWORD)
-        server.send_message(msg)
+    server = smtplib.SMTP("smtp.gmail.com", 587, timeout=60)
+    server.starttls()
+    server.login(GMAIL, GMAIL_PASSWORD)
+    server.send_message(msg)
+    try:
+        server.quit()
+    except Exception:
+        pass
 
 def linkedin_id_from_url(url):
     part = url.split("/in/")[-1]
